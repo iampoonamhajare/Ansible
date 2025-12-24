@@ -1,0 +1,22 @@
+---
+- name: install,start,enable nginx
+  hosts: localhost
+  become: yes
+  tasks:
+  # install nginx
+  - name: install nginx
+    ansible.builtin.dnf:
+      name: nginx
+      state: present
+  # start and enable nginx
+  - name: start and enabled nginx
+    ansible.builtin.systemd.service:
+      name:  nginx
+      state: started
+      enabled: true
+  # deply index.html on nginx
+  - name: deploy index.html
+    ansible.builtin.copy:
+      dest: /usr/share/nginx/index.html
+      content:
+        <h1> This is my nginx server </h1>

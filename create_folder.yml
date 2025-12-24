@@ -1,0 +1,10 @@
+---
+- name: create a folder inside /home/ec2-user
+  hosts: localhost
+  tasks: 
+  - name: creating a folder
+    ansible.builtin.file:
+      path: /home/ec2-user/aws
+      state:  directory
+      mode: 0700
+      

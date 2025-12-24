@@ -1,0 +1,7 @@
+#ping command
+---
+- name: check the connectivity
+  hosts: localhost
+  tasks:
+  - name: check the connectivity using ping command
+    ansible.builtin.ping:
